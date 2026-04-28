@@ -36,9 +36,9 @@ month_lines <- data.frame(
 )
 
 plot <- ggplot(release_data, aes(x = release_date, y = 1)) +
-  geom_vline(
+  geom_segment(
     data = month_lines,
-    aes(xintercept = month_date),
+    aes(x = month_date, xend = month_date, y = 0.97, yend = 1),
     linewidth = 0.35,
     color = "#D9D9D9",
     inherit.aes = FALSE
@@ -67,7 +67,7 @@ plot <- ggplot(release_data, aes(x = release_date, y = 1)) +
   scale_x_date(
     breaks = as.Date(c("2026-01-01", "2027-01-01")),
     date_labels = "%b\n%Y",
-    limits = as.Date(c("2026-01-01", "2027-06-30"))
+    limits = as.Date(c("2026-01-01", "2027-07-20"))
   ) +
   scale_y_continuous(NULL, breaks = NULL, limits = c(0.97, 1.02)) +
   labs(
@@ -77,6 +77,7 @@ plot <- ggplot(release_data, aes(x = release_date, y = 1)) +
   ) +
   theme_minimal(base_size = 14) +
   theme(
+    panel.grid.major.x = element_blank(),
     panel.grid.minor = element_blank(),
     axis.text.x = element_text(color = "#333333"),
     plot.title = element_text(face = "bold"),
@@ -86,7 +87,7 @@ plot <- ggplot(release_data, aes(x = release_date, y = 1)) +
 ggsave(
   filename = "software-release-cycle.png",
   plot = plot,
-  width = 12,
+  width = 8.4,
   height = 2.25,
   dpi = 150
 )
